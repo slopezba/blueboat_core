@@ -1,0 +1,20 @@
+import launch
+import launch_ros.actions
+from launch.actions import IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+import os
+from ament_index_python.packages import get_package_share_directory
+
+def generate_launch_description():
+    return launch.LaunchDescription([
+        # Incluir el launch file para MAVLink
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource([
+                os.path.join(
+                    get_package_share_directory("blueboat_mav2ros2"),
+                    'launch',
+                    'blueboat_mavlink.launch.py'
+                )
+            ])
+        ),
+    ])
